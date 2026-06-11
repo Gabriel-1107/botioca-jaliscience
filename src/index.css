@@ -1,0 +1,212 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Raleway:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Botica Jaliscience — Design Tokens
+  Primary (#3D7A5F): medicinal green
+  Gold    (#C8A84B): heritage gold
+  Background (#FAFAF7): cream off-white
+  Text       (#3E2F23): deep bark brown
+*/
+
+@layer base {
+  :root {
+    --background: 60 14% 98%;
+    --foreground: 22 27% 19%;
+    --primary: 156 33% 36%;
+    --accent:  28 42% 50%;
+    --gold:    43 52% 54%;
+    --border:  40 18% 86%;
+    --radius:  0.75rem;
+  }
+
+  * { @apply border-[hsl(var(--border))]; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    @apply bg-botica-cream text-botica-bark font-body antialiased;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 { @apply font-heading; }
+}
+
+@layer components {
+  /* ── Buttons ─────────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-botica-green text-white font-body font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:bg-[#2f6249] hover:-translate-y-0.5 hover:shadow-card-hover
+           active:scale-[0.98] active:translate-y-0
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-botica-green focus-visible:ring-offset-2
+           cursor-pointer select-none;
+  }
+
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-botica-gold text-white font-body font-semibold
+           px-6 py-3 rounded-xl transition-all duration-200
+           hover:bg-botica-gold-dk hover:-translate-y-0.5 hover:shadow-gold
+           active:scale-[0.98]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-botica-gold focus-visible:ring-offset-2
+           cursor-pointer select-none;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center gap-2 bg-transparent text-botica-green font-body font-semibold
+           border-2 border-botica-green px-6 py-3 rounded-xl transition-all duration-200
+           hover:bg-botica-green-xs hover:-translate-y-0.5
+           active:scale-[0.98]
+           focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-botica-green focus-visible:ring-offset-2
+           cursor-pointer select-none;
+  }
+
+  /* ── Cards ─────────────────────────────────────────────────────────────── */
+  .card-product {
+    @apply bg-white rounded-2xl shadow-card
+           transition-all duration-300 cursor-pointer overflow-hidden
+           hover:-translate-y-1.5 hover:shadow-card-hover;
+  }
+
+  .card-location {
+    @apply bg-white rounded-2xl shadow-card overflow-hidden
+           transition-all duration-300
+           hover:-translate-y-1 hover:shadow-card-hover;
+  }
+
+  /* ── Typography ─────────────────────────────────────────────────────────── */
+  .section-title {
+    @apply font-heading text-3xl md:text-4xl font-semibold text-botica-bark leading-tight;
+  }
+
+  .section-subtitle {
+    @apply font-body text-botica-stone text-lg leading-relaxed;
+  }
+
+  .badge-category {
+    @apply inline-block bg-botica-green-xs text-botica-green text-xs font-body font-semibold
+           px-3 py-1 rounded-full uppercase tracking-wide;
+  }
+
+  .badge-gold {
+    @apply inline-block bg-botica-gold-lt text-botica-gold-dk text-xs font-body font-semibold
+           px-3 py-1 rounded-full uppercase tracking-widest;
+  }
+
+  /* ── Skeleton ─────────────────────────────────────────────────────────── */
+  .skeleton {
+    background: linear-gradient(90deg, #f0ebe0 25%, #e8e0d4 50%, #f0ebe0 75%);
+    background-size: 800px 100%;
+    @apply animate-shimmer rounded;
+  }
+}
+
+/* ── Scroll-triggered reveal ───────────────────────────────────────────────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger delays for sibling .reveal elements */
+.stagger > .reveal:nth-child(1)   { transition-delay: 0ms; }
+.stagger > .reveal:nth-child(2)   { transition-delay: 80ms; }
+.stagger > .reveal:nth-child(3)   { transition-delay: 160ms; }
+.stagger > .reveal:nth-child(4)   { transition-delay: 240ms; }
+.stagger > .reveal:nth-child(5)   { transition-delay: 320ms; }
+.stagger > .reveal:nth-child(6)   { transition-delay: 400ms; }
+.stagger > .reveal:nth-child(7)   { transition-delay: 480ms; }
+.stagger > .reveal:nth-child(8)   { transition-delay: 560ms; }
+.stagger > .reveal:nth-child(n+9) { transition-delay: 560ms; }
+
+/* ── Hero entry animations ─────────────────────────────────────────────────── */
+/* Keyframe defined here (not relying on Tailwind JIT for keyframe generation) */
+@keyframes fadeInUp {
+  0%   { opacity: 0; transform: translateY(24px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.hero-line { opacity: 0; }
+.hero-line.is-visible { animation: fadeInUp 0.75s ease-out forwards; }
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .hero-line,
+  .animate-fade-up, .animate-fade-in,
+  .animate-slide-left, .animate-slide-right,
+  .animate-scale-in {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Dark Mode: global color token overrides ───────────────────────────────── */
+.dark body {
+  background-color: #1A1612;
+  color: #F0EBE0;
+}
+
+/* Text tokens */
+.dark .text-botica-bark  { color: #F0EBE0; }
+.dark .text-botica-stone { color: #9D8E83; }
+.dark .text-botica-green { color: #6DB892; }
+
+/* Background tokens */
+.dark .bg-botica-cream    { background-color: #1A1612; }
+.dark .bg-botica-beige    { background-color: #231F1A; }
+.dark .bg-white           { background-color: #231F1A; }
+.dark .bg-botica-green-xs { background-color: #1A2820; }
+.dark .bg-botica-earth-lt { background-color: #2C2018; }
+
+/* Border tokens */
+.dark .border-botica-beige { border-color: #3A3228; }
+
+/* Component classes – dark overrides */
+.dark .card-product,
+.dark .card-location {
+  background-color: #231F1A;
+  border-color: #3A3228;
+}
+
+.dark .section-title    { color: #F0EBE0; }
+.dark .section-subtitle { color: #9D8E83; }
+
+.dark .btn-outline {
+  color: #6DB892;
+  border-color: #6DB892;
+}
+.dark .btn-outline:hover {
+  background-color: #1A2820;
+}
+
+.dark .badge-category {
+  background-color: #1A2820;
+  color: #6DB892;
+}
+
+.dark .skeleton {
+  /* More visible contrast between base and highlight */
+  background: linear-gradient(90deg, #2C2720 25%, #443C32 50%, #2C2720 75%);
+  background-size: 800px 100%;
+}
+
+/* Focus ring offset matches dark surface (no jarring white square) */
+.dark .btn-primary:focus-visible,
+.dark .btn-gold:focus-visible,
+.dark .btn-outline:focus-visible {
+  --tw-ring-offset-color: #231F1A;
+}
+.dark a:focus-visible,
+.dark button:focus-visible {
+  --tw-ring-offset-color: #1A1612;
+}
